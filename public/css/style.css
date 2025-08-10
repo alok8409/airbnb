@@ -1,0 +1,131 @@
+/* style.css - Optimized for Wanderlust Application */
+
+/* Base Styles */
+body {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    padding-bottom: 2rem; /* Add space above footer */
+}
+
+/* Navigation */
+.navbar {
+    margin-bottom: 30px;
+}
+
+/* Card Styles */
+.card-link {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+.card {
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* For image zoom effect */
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    /* border-color: #0d6efd; */
+}
+
+.card-img-top {
+    transition: transform 0.5s ease;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.card-body {
+    transition: background-color 0.3s ease;
+    padding: 1.5rem;
+}
+
+.card:hover .card-body {
+    background-color: rgba(13, 110, 253, 0.03);
+}
+
+.price-highlight {
+    font-size: 1.2rem;
+    font-weight: 600;
+    /* color: #0d6efd; */
+}
+
+/* Footer Styles */
+footer {
+    width: 100%;
+    background-color: #212529;
+    color: white;
+    padding: 2rem 0;
+    margin-top: auto;
+}
+
+.f-info {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.f-info-socials {
+    margin-bottom: 1rem;
+}
+
+.f-info-socials i {
+    font-size: 1.5rem;
+    margin: 0 0.5rem;
+    transition: all 0.3s ease;
+    color: #adb5bd;
+}
+
+.f-info-socials i:hover {
+    
+    transform: translateY(-3px);
+}
+
+.f-info-brand {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.f-info-links a {
+    color: #adb5bd;
+    text-decoration: none;
+    margin: 0 0.5rem;
+    transition: all 0.3s ease;
+}
+
+
+
+/* Utility Classes */
+.hover-scale {
+    transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.03);
+}
+
+.text-ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* show Styles */
+.show-img{
+    height: 30vh;
+}
