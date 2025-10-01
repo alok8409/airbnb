@@ -1,20 +1,19 @@
 <% layout("/layouts/boilerplate") %>
 
 <body>
-  <div class="container text-center mt-4 mb-5">
-    <h3 class="mb-4">Listing Details :</h3>
+  <div class="container offset-3 mt-4 mb-5 listing-card">
+    <h3 class="mb-4"><%= listing.title %></h3>
 
     <!-- Image -->
     <img src="<%= listing.image.url %>" alt="listing_image"       
-      class="img-fluid rounded mb-3Open together. "
+      class="img-fluid rounded mb-3Open together.  "
       style="height: 250px; width: 850px; max-width: 100%; object-fit: cover;">
 
     <!-- Title -->
-    <p class="fw-semibold fs-5 mb-4"><%= listing.title %></p>
-
+    
     <!-- Listing Details -->
     <ul class="list-unstyled">
-      <li><strong>Title:</strong> <%= listing.title %></li>
+      <i><strong>Owner:</strong> <%= listing.owner %></i> 
       <li><strong>Description:</strong> <%= listing.description %></li>
       <li><strong>Price:</strong> ₹ <%= listing.price %></li>
       <li><strong>Location:</strong> <%= listing.location %></li>
@@ -27,6 +26,43 @@
       <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="d-inline">
         <button class="btn btn-danger">Delete this listing</button>
       </form>
+    </div>
+    <div class="col-8  mb-3">
+      <hr>
+      <h4>Leave a Review</h4>
+      <form action="/listings/<%= listing._id %>/reviews" method="post" novalidate class="needs-validation">
+        <div class="mb-3 mt-3">
+          <label for="rating"  class="form-label">Rating</label>
+          <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range">
+        </div>
+        <div class="mb-3 mt-3">
+          <label for="comment" class="form-label">Comment</label>
+          <textarea id="comment" name="review[comment]" cols="30" rows="5" class="form-control" required></textarea>
+          <div class="invalid-feedback">Please add some comments for review</div>
+        </div>
+        <button class="btn btn-outline-dark">Submit</button>
+      </form>
+
+      <hr>
+
+      <!-- Example for reviews section -->
+      <div class="mt-4">
+        <h5>All Reviews</h5>
+        <div class="row">
+        <% listing.reviews.forEach(review => { %>
+          <div class="review-card col-6  mb-3 ">
+            <strong><%= review.author %></strong>
+            <div><%= review.comment %></div>
+            <br>
+            <div><%= review.rating %> stars</div>
+            <br>
+            <form class="mb-3" method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+              <button class="btn btn-sm btn-dark">Delete</button>
+            </form>
+          </div>
+        <% }) %>
+        </div>
+      </div>
     </div>
   </div>
 </body>

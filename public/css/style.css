@@ -50,7 +50,7 @@ main {
     transform: scale(1.05);
 }
 
-.card-body {
+.listing-card {
     transition: background-color 0.3s ease;
     padding: 1.5rem;
 }
@@ -128,4 +128,36 @@ footer {
 /* show Styles */
 .show-img{
     height: 30vh;
+}
+
+.listing-card {
+    border: none !important;
+    object-fit: cover !important;
+
+}
+
+/* Review Card Styles */
+.review-card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+/* Navbar Styling */
+.navbar-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif; /* A nice modern font, similar to the image */
+    font-size: 1.5rem;
+}
+
+.navbar-brand i {
+    color: #fe424d; /* This is the brand's red color */
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+.nav-link {
+    color: #222222 !important; /* A dark grey for better readability */
 }
