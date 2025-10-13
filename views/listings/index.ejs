@@ -1,9 +1,103 @@
 <% layout('layouts/boilerplate') %>
 
+<style>
+    #filters {
+        display: flex;
+        flex-wrap: wrap;
+        /* Added margin-bottom to create space between filters and cards */
+        margin-bottom: 1rem; 
+    }
+
+    .filter {
+        text-align: center;
+        margin-right: 2rem;
+        opacity: 0.7;
+        margin-left: 1rem;
+        /* Removed margin-top, as the container already handles it */
+    }
+
+    .filter:hover {
+        opacity: 1;
+        cursor: pointer;
+    }
+
+    /* Target the <p> tag to remove its default bottom margin */
+    .filter p {
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+
+    .tax-Info{
+        display: none;
+    }
+
+    .tax-toggle {
+        border: 1px solid black;
+        border-radius: 0.85rem;
+        height: 2.8rem;
+        padding:  1rem;
+        margin-left: 3.2rem;
+        display: flex;
+        align-items: center;
+
+    }
+</style>
+
 <div class="container mt-3">
-    <h2 class="mb-4">All Listings</h2>
-    <!-- <a href="/listings/new" class="btn btn-success mb-4">Create New Listing</a> -->
-    
+
+    <div id="filters">
+        <div class="filter">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p>Rooms</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain-city"></i></div>
+            <p>Iconic Cities</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-chess"></i></div>
+            <p>Castles</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Amazing Pools</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-tree"></i></div>
+            <p>Camping</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-cow"></i></div>
+            <p>Farms</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-snowflake"></i></div>
+            <p>Arctic</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-igloo"></i></div>
+            <p>Domes</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-sailboat"></i></div>
+            <p>Boats</p>
+        </div>
+        <div class="tax-toggle">
+           <div class="form-check-reverse form-switch">
+               <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+               <label class="form-check-label" for="switchCheckDefault">Display Taxes</label>
+           </div>
+        </div>
+    </div>
+
     <div class="row">
         <% for(let listing of allListings){ %>
         <div class="col-md-4 mb-4 listing-card">
@@ -13,7 +107,8 @@
                     <div class="card-body">
                         <h5 class="card-title text-dark"><%= listing.title %></h5>
                         <p class="card-text text-muted"><%= listing.location %>, <%= listing.country %></p>
-                        <p class="card-text text-dark">₹<%= listing.price %> per night</p>
+                        <p class="card-text text-dark">₹<%= listing.price.toLocaleString("en-IN") %> per night</p>
+                        <i class="tax-info"> &nbsp; &nbsp; +18% GST</i>
                     </div>
                 </div>
             </a>
@@ -21,3 +116,18 @@
         <% } %>
     </div>
 </div>
+
+<script>
+    let taxSwitch = document.getElementById("switchCheckDefault");
+    // Corrected the event listener from "Click" to "click"
+    taxSwitch.addEventListener("click", () => {
+        let textInfo = document.getElementsByClassName("tax-info");
+        for(let info of textInfo) {
+            if(info.style.display != "inline") {
+                info.style.display = "inline";
+            } else {
+                info.style.display = "none";
+            }
+        }
+    })
+</script>

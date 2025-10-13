@@ -2,7 +2,7 @@
 
 <div class="container mt-5 mb-5" style="max-width: 600px;">
   <h3 class="mb-4">Edit Listing</h3>
-  <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation">
+  <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
     <div class="mb-3">
       <label class="form-label">Title</label>
       <input name="listing[title]" type="text" class="form-control" value="<%= listing.title %>" required>
@@ -16,9 +16,8 @@
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Image Link</label>
-      <input name="listing[image][url]" type="url" class="form-control" value="<%= listing.image.url %>" required>
-      <div class="invalid-feedback">Please give correct URL for image!</div>
+      <label class="form-label">Upload New Image</label>
+      <input name="listing[image]" type="file" class="form-control"  >
     </div>
 
     <div class="row">

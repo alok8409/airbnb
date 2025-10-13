@@ -161,3 +161,10 @@ footer {
 .nav-link {
     color: #222222 !important; /* A dark grey for better readability */
 }
+
+/* Map Styles */
+#map {
+    height: 300px; /* You can adjust this height */
+    width: 100%;
+}   
+
